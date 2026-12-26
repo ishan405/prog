@@ -30,7 +30,7 @@ int main()
     printf("Enter infix expression: ");
     scanf("%99s", infix);
 
-    for(i = 0; infix[i] != '\\0'; i++)
+    for(i = 0; infix[i] != '\0'; i++)
     {
         ch = infix[i];
         if(isalnum((unsigned char)ch))
@@ -55,7 +55,7 @@ int main()
 
     while(top != -1)
         postfix[j++] = pop();
-    postfix[j] = '\\0';
+    postfix[j] = '\0';
 
     printf("Postfix expression: %s", postfix);
     return 0;

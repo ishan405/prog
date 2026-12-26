@@ -59,9 +59,9 @@ void postorder(struct Node *root)
 void search(struct Node *root, int key)
 {
     if(root == NULL)
-        printf("Element not found!\\n");
+        printf("Element not found!\n");
     else if(root->data == key)
-        printf("Element found!\\n");
+        printf("Element found!\n");
     else if(key < root->data)
         search(root->left, key);
     else
@@ -74,9 +74,9 @@ int main()
     int choice, n, i, value, key;
     do
     {
-        printf("\\n1.Create BST 2.Inorder 3.Preorder");
-        printf("\\n4.Postorder 5.Search 6.Exit");
-        printf("\\nEnter choice: ");
+        printf("\n1.Create BST 2.Inorder 3.Preorder");
+        printf("\n4.Postorder 5.Search 6.Exit");
+        printf("\nEnter choice: ");
         scanf("%d", &choice);
         switch(choice)
         {
@@ -90,9 +90,9 @@ int main()
                     root = insert(root, value);
                 }
                 break;
-            case 2: inorder(root); printf("\\n"); break;
-            case 3: preorder(root); printf("\\n"); break;
-            case 4: postorder(root); printf("\\n"); break;
+            case 2: inorder(root); printf("\n"); break;
+            case 3: preorder(root); printf("\n"); break;
+            case 4: postorder(root); printf("\n"); break;
             case 5:
                 printf("Enter key: ");
                 scanf("%d", &key);

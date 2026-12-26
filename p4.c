@@ -76,7 +76,7 @@ void display()
     int count = 0;
     while(temp != NULL)
     {
-        printf("%d %s\\n", temp->id, temp->name);
+        printf("%d %s\n", temp->id, temp->name);
         count++;
         temp = temp->next;
     }
@@ -88,9 +88,9 @@ int main()
     int ch, n, i;
     do
     {
-        printf("\\n1.Create\\n2.Display\\n3.Insert End");
-        printf("\\n4.Delete End\\n5.Insert Front\\n6.Delete Front\\n7.Exit");
-        printf("\\nEnter choice: ");
+        printf("\n1.Create\n2.Display\n3.Insert End");
+        printf("\n4.Delete End\n5.Insert Front\n6.Delete Front\n7.Exit");
+        printf("\nEnter choice: ");
         scanf("%d", &ch);
 
         switch(ch)
