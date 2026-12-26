@@ -1,38 +1,35 @@
 #include <stdio.h>
+#define MAX 10
 
-int a[10][10], visited[10], n;
+int graph[MAX][MAX], visited[MAX], n;
 
-void DFS(int v)
+void DFS(int city)
 {
     int i;
-    printf("%d ", v);
-
-    visited[v] = 1;
-
+    visited[city] = 1;
+    printf("%d ", city);
     for(i = 0; i < n; i++)
-        if(a[v][i] && !visited[i])
+        if(graph[city][i] == 1 && visited[i] == 0)
             DFS(i);
 }
 
-void BFS(int v)
+void BFS(int start)
 {
-    int q[10], front = 0, rear = 0, i;
-
+    int queue[MAX], front = 0, rear = 0, i;
     for(i = 0; i < n; i++)
         visited[i] = 0;
 
-    q[rear++] = v;
-    visited[v] = 1;
+    queue[rear++] = start;
+    visited[start] = 1;
 
     while(front < rear)
     {
-        v = q[front++];
-        printf("%d ", v);
-
+        int city = queue[front++];
+        printf("%d ", city);
         for(i = 0; i < n; i++)
-            if(a[v][i] && !visited[i])
+            if(graph[city][i] == 1 && visited[i] == 0)
             {
-                q[rear++] = i;
+                queue[rear++] = i;
                 visited[i] = 1;
             }
     }
@@ -41,26 +38,21 @@ void BFS(int v)
 int main()
 {
     int i, j, start;
-
     printf("Enter number of cities: ");
     scanf("%d", &n);
-
-    printf("Enter adjacency matrix:\n");
-
+    printf("Enter adjacency matrix:\\n");
     for(i = 0; i < n; i++)
         for(j = 0; j < n; j++)
-            scanf("%d", &a[i][j]);
+            scanf("%d", &graph[i][j]);
 
-    printf("Enter starting city (0 to %d): ", n-1);
+    printf("Enter starting city: ");
     scanf("%d", &start);
-
-    printf("DFS: ");
     for(i = 0; i < n; i++)
         visited[i] = 0;
+
+    printf("\\nCities reachable using DFS: ");
     DFS(start);
-
-    printf("\nBFS: ");
+    printf("\\nCities reachable using BFS: ");
     BFS(start);
-
     return 0;
 }

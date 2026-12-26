@@ -15,7 +15,6 @@ int main()
     {
         printf("Enter Employee ID: ");
         scanf("%d", &id);
-
         index = id % SIZE;
 
         while(hash[index] != -1)
@@ -24,10 +23,9 @@ int main()
         hash[index] = id;
     }
 
-    printf("\nIndex\tEmployee ID\n");
-
+    printf("\\nIndex\\tEmployee ID\\n");
     for(i = 0; i < SIZE; i++)
-        printf("%d\t%d\n", i, hash[i]);
+        printf("%d\\t%d\\n", i, hash[i]);
 
     return 0;
 }

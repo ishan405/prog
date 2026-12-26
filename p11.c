@@ -16,7 +16,6 @@ void insertEnd(char s[])
     strcpy(newnode->song, s);
     newnode->next = NULL;
     newnode->prev = tail;
-
     if(head == NULL)
         head = tail = newnode;
     else
@@ -32,7 +31,6 @@ void insertFront(char s[])
     strcpy(newnode->song, s);
     newnode->prev = NULL;
     newnode->next = head;
-
     if(head == NULL)
         head = tail = newnode;
     else
@@ -45,9 +43,8 @@ void insertFront(char s[])
 void deleteEnd()
 {
     struct node *temp = tail;
-
     if(head == NULL)
-        printf("Playlist is empty\n");
+        printf("Playlist is empty\\n");
     else
     {
         if(head == tail)
@@ -64,9 +61,8 @@ void deleteEnd()
 void deleteFront()
 {
     struct node *temp = head;
-
     if(head == NULL)
-        printf("Playlist is empty\n");
+        printf("Playlist is empty\\n");
     else
     {
         if(head == tail)
@@ -84,21 +80,18 @@ void display()
 {
     struct node *temp = head;
     int count = 0;
-
     while(temp != NULL)
     {
-        printf("%s\n", temp->song);
+        printf("%s\\n", temp->song);
         count++;
         temp = temp->next;
     }
-
-    printf("Total songs = %d\n", count);
+    printf("Total songs = %d\\n", count);
 }
 
 void forward()
 {
     struct node *temp = head;
-
     while(temp != NULL)
     {
         printf("%s ", temp->song);
@@ -109,7 +102,6 @@ void forward()
 void backward()
 {
     struct node *temp = tail;
-
     while(temp != NULL)
     {
         printf("%s ", temp->song);
@@ -124,64 +116,40 @@ int main()
 
     printf("Enter number of songs: ");
     scanf("%d", &n);
-
     for(i = 0; i < n; i++)
     {
         printf("Enter song: ");
-        scanf(" %[^\n]", s);
+        scanf(" %[^\\n]", s);
         insertEnd(s);
     }
 
     do
     {
-        printf("\n1.Insert End\n2.Insert Front\n");
-        printf("3.Delete End\n4.Delete Front\n");
-        printf("5.Display and Count\n6.Forward\n7.Backward\n8.Exit\n");
+        printf("\\n1.Insert End\\n2.Insert Front\\n");
+        printf("3.Delete End\\n4.Delete Front\\n");
+        printf("5.Display and Count\\n6.Forward\\n7.Backward\\n8.Exit\\n");
         printf("Enter choice: ");
         scanf("%d", &ch);
-
         switch(ch)
         {
             case 1:
                 printf("Enter song: ");
-                scanf(" %[^\n]", s);
+                scanf(" %[^\\n]", s);
                 insertEnd(s);
                 break;
-
             case 2:
                 printf("Enter song: ");
-                scanf(" %[^\n]", s);
+                scanf(" %[^\\n]", s);
                 insertFront(s);
                 break;
-
-            case 3:
-                deleteEnd();
-                break;
-
-            case 4:
-                deleteFront();
-                break;
-
-            case 5:
-                display();
-                break;
-
-            case 6:
-                forward();
-                break;
-
-            case 7:
-                backward();
-                break;
-
-            case 8:
-                printf("Exiting playlist\n");
-                break;
-
-            default:
-                printf("Invalid choice\n");
+            case 3: deleteEnd(); break;
+            case 4: deleteFront(); break;
+            case 5: display(); break;
+            case 6: forward(); break;
+            case 7: backward(); break;
+            case 8: printf("Exiting playlist\\n"); break;
+            default: printf("Invalid choice\\n");
         }
     } while(ch != 8);
-
     return 0;
 }
