@@ -1,8 +1,9 @@
 # Data Structures Lab Programs (C)
 
 C programs studied for the VTU Data Structures lab examination. The code is
-copied exactly from the PDF *VTU Data Structures – Studied C Programs*, one
-program per file. File numbers are the program numbers used in the PDF.
+copied from the PDF *VTU Data Structures – Studied C Programs*, one program per
+file, with one documented correction (see below). File numbers are the program
+numbers used in the PDF.
 
 ## Programs
 
@@ -40,15 +41,24 @@ On Windows PowerShell, run `.\program_06_city_connectivity.exe`.
 
 ## Corrections and known issues
 
-**Corrections made: none.** All three programs compile with
-`gcc -std=c11 -Wall -Wextra -pedantic` without errors or warnings.
+**One correction was made:** in `printf` strings, the PDF has a double backslash
+(`\\n`, `\\t`), which prints the characters `\n` and `\t` instead of a new line
+and a tab. These were changed to `\n` and `\t`:
 
-These points come from the original code and were left unchanged:
+| File | Lines changed |
+|------|---------------|
+| `program_06_city_connectivity.c` | 2 |
+| `program_11_music_playlist.c` | 9 |
+| `program_12_employee_hashing.c` | 2 |
 
-- **`\\n` and `\\t` in `printf`:** the PDF has a double backslash in these
-  strings, in all three programs. They compile, but print the characters `\n`
-  and `\t` instead of a new line and a tab. For normal output, use a single
-  backslash (`\n`, `\t`).
+Nothing else was changed. The first commit in the Git history has the code
+exactly as it appears in the PDF.
+
+All three programs compile with `gcc -std=c11 -Wall -Wextra -pedantic` without
+errors or warnings.
+
+These limits come from the original code and were left unchanged:
+
 - **Program 6:** the arrays allow at most 10 cities.
 - **Program 11:** a song name can have at most 49 characters.
 - **Program 12:** the table holds at most 10 employees. Entering more makes the

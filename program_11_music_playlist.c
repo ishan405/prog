@@ -47,7 +47,7 @@ void deleteEnd()
     struct node *temp = tail;
 
     if(head == NULL)
-        printf("Playlist is empty\\n");
+        printf("Playlist is empty\n");
     else
     {
         if(head == tail)
@@ -66,7 +66,7 @@ void deleteFront()
     struct node *temp = head;
 
     if(head == NULL)
-        printf("Playlist is empty\\n");
+        printf("Playlist is empty\n");
     else
     {
         if(head == tail)
@@ -87,12 +87,12 @@ void display()
 
     while(temp != NULL)
     {
-        printf("%s\\n", temp->song);
+        printf("%s\n", temp->song);
         count++;
         temp = temp->next;
     }
 
-    printf("Total songs = %d\\n", count);
+    printf("Total songs = %d\n", count);
 }
 
 void forward()
@@ -134,9 +134,9 @@ int main()
 
     do
     {
-        printf("\\n1.Insert End\\n2.Insert Front\\n");
-        printf("3.Delete End\\n4.Delete Front\\n");
-        printf("5.Display and Count\\n6.Forward\\n7.Backward\\n8.Exit\\n");
+        printf("\n1.Insert End\n2.Insert Front\n");
+        printf("3.Delete End\n4.Delete Front\n");
+        printf("5.Display and Count\n6.Forward\n7.Backward\n8.Exit\n");
         printf("Enter choice: ");
         scanf("%d", &ch);
 
@@ -175,11 +175,11 @@ int main()
                 break;
 
             case 8:
-                printf("Exiting playlist\\n");
+                printf("Exiting playlist\n");
                 break;
 
             default:
-                printf("Invalid choice\\n");
+                printf("Invalid choice\n");
         }
     } while(ch != 8);
 

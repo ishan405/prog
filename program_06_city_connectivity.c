@@ -45,7 +45,7 @@ int main()
     printf("Enter number of cities: ");
     scanf("%d", &n);
 
-    printf("Enter adjacency matrix:\\n");
+    printf("Enter adjacency matrix:\n");
 
     for(i = 0; i < n; i++)
         for(j = 0; j < n; j++)
@@ -59,7 +59,7 @@ int main()
         visited[i] = 0;
     DFS(start);
 
-    printf("\\nBFS: ");
+    printf("\nBFS: ");
     BFS(start);
 
     return 0;
