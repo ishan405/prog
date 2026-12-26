@@ -9,9 +9,9 @@ numbers used in the PDF.
 
 | No. | File | Description | Concepts |
 |-----|------|-------------|----------|
-| 6 | `program_06_city_connectivity.c` | Reads an adjacency matrix of cities and prints the cities reachable from a starting city, first by DFS and then by BFS. | Graph, adjacency matrix, DFS (recursion), BFS (array queue) |
-| 11 | `program_11_music_playlist.c` | Menu-driven music playlist: insert and delete songs at either end, display and count them, and traverse forward and backward. | Doubly linked list (DLL), dynamic memory allocation |
-| 12 | `program_12_employee_hashing.c` | Stores employee IDs in a hash table of size 10 and prints the table. An empty slot is shown as `-1`. | Hashing (`id % SIZE`), collision handling by linear probing |
+| 6 | `p6.c` | Reads an adjacency matrix of cities and prints the cities reachable from a starting city, first by DFS and then by BFS. | Graph, adjacency matrix, DFS (recursion), BFS (array queue) |
+| 11 | `p11.c` | Menu-driven music playlist: insert and delete songs at either end, display and count them, and traverse forward and backward. | Doubly linked list (DLL), dynamic memory allocation |
+| 12 | `p12.c` | Stores employee IDs in a hash table of size 10 and prints the table. An empty slot is shown as `-1`. | Hashing (`id % SIZE`), collision handling by linear probing |
 
 The PDF contains only these three programs.
 
@@ -25,11 +25,11 @@ gcc program_name.c -o program_name
 For example:
 
 ```
-gcc program_06_city_connectivity.c -o program_06_city_connectivity
-./program_06_city_connectivity
+gcc p6.c -o p6
+./p6
 ```
 
-On Windows PowerShell, run `.\program_06_city_connectivity.exe`.
+On Windows PowerShell, run `.\p6.exe`.
 
 ## Sample inputs
 
@@ -47,9 +47,9 @@ and a tab. These were changed to `\n` and `\t`:
 
 | File | Lines changed |
 |------|---------------|
-| `program_06_city_connectivity.c` | 2 |
-| `program_11_music_playlist.c` | 9 |
-| `program_12_employee_hashing.c` | 2 |
+| `p6.c` | 2 |
+| `p11.c` | 9 |
+| `p12.c` | 2 |
 
 Nothing else was changed. The first commit in the Git history has the code
 exactly as it appears in the PDF.
